@@ -33,7 +33,26 @@ pnpm build       # writes plain HTML, CSS and JS to out/
 pnpm start       # serves out/ at http://127.0.0.1:4317
 ```
 
-Every push to `main` deploys to GitHub Pages via `.github/workflows/deploy-pages.yml` (lint, typecheck, build, publish). One-time setup: in the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. The workflow asks GitHub for the site's base path, so the same build works at `https://hweetan.github.io/portfolio/` or on a custom domain at `/`.
+There are two deploy targets:
+
+| Target | Who can see it | When it deploys | Workflow |
+| --- | --- | --- | --- |
+| Cloudflare Pages (`hweetan-portfolio.pages.dev`) | Only you, behind Cloudflare Access | Every push to `main` | `deploy-cloudflare.yml` |
+| GitHub Pages (`hweetan.github.io/portfolio`) | Everyone | Only when you press **Run workflow** in GitHub Actions | `deploy-pages.yml` |
+
+Both run lint, typecheck and build first.
+
+### Private preview on Cloudflare: one-time setup
+
+1. **Create an API token.** In the Cloudflare dashboard, go to **Account API tokens → Create Token → Custom token**, and give it the permission **Account · Cloudflare Pages · Edit**. Note your **Account ID** as well (shown on the account overview page).
+2. **Add GitHub secrets.** In this repository, open **Settings → Secrets and variables → Actions** and add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. **Run the Cloudflare workflow once** (push to `main`, or **Actions → Deploy private preview to Cloudflare Pages → Run workflow**). It builds the site and creates the empty `hweetan-portfolio` Pages project, but it does **not** upload anything yet.
+4. **Turn on Cloudflare Access for the whole project.** In Cloudflare, open **Workers & Pages → hweetan-portfolio → Settings**, select **Enable access policy**, then follow Cloudflare's [steps for protecting the `*.pages.dev` domain](https://developers.cloudflare.com/pages/platform/known-issues/#enable-access-on-your-pagesdev-domain) so both the main address and preview links are covered. In the Access policy, allow only your email address. The default login method sends a one-time code to that address.
+5. **Unlock deploys.** Under **Settings → Secrets and variables → Actions → Variables**, add the repository variable `CLOUDFLARE_ACCESS_ENABLED` with the value `true`, then re-run the workflow. From then on, every push to `main` updates the private preview.
+
+### Public launch on GitHub Pages
+
+In **Actions → Publish to GitHub Pages (public) → Run workflow**, choose `main`. Pages must be set to deploy from **GitHub Actions** (**Settings → Pages → Source**). The workflow asks GitHub for the site's base path, so the same build works at `https://hweetan.github.io/portfolio/` or on a custom domain at `/`. To take the public site down again, use **Settings → Pages → Unpublish site**.
 
 To preview the GitHub Pages build locally:
 
