@@ -61,9 +61,30 @@ jobs:
       - if: steps.setup.outputs.ready == 'true'
         name: Ensure the Pages project exists
         run: |
-          $WRANGLER pages project create "$CLOUDFLARE_PROJECT" --production-branch=main \
-            || echo "Project may already exist; checking."
-          $WRANGLER pages project list | grep -q "$CLOUDFLARE_PROJECT"
+          set +e
+          create_out="$($WRANGLER pages project create "$CLOUDFLARE_PROJECT" --production-branch=main 2>&1)"
+          create_code=$?
+          printf '%s\n' "$create_out"
+          if [ "$create_code" -ne 0 ]; then
+            if printf '%s' "$create_out" | grep -qiE 'already exists|A project with this name'; then
+              echo "Project already exists; continuing."
+            elif printf '%s' "$create_out" | grep -qiE 'Authentication error|code: 10000|incorrect permissions'; then
+              echo "::error::Cloudflare rejected CLOUDFLARE_API_TOKEN (auth error 10000). Recreate the token with Account → Cloudflare Pages → Edit, include this account under Account Resources, and confirm CLOUDFLARE_ACCOUNT_ID matches the account overview."
+              exit 1
+            else
+              echo "Create failed for another reason; checking whether the project already exists."
+            fi
+          fi
+          list_out="$($WRANGLER pages project list 2>&1)"
+          list_code=$?
+          printf '%s\n' "$list_out"
+          if [ "$list_code" -ne 0 ]; then
+            if printf '%s' "$list_out" | grep -qiE 'Authentication error|code: 10000|incorrect permissions'; then
+              echo "::error::Cloudflare rejected CLOUDFLARE_API_TOKEN while listing Pages projects. Recreate the token with Account → Cloudflare Pages → Edit and the correct Account Resources / CLOUDFLARE_ACCOUNT_ID."
+            fi
+            exit 1
+          fi
+          printf '%s\n' "$list_out" | grep -q "$CLOUDFLARE_PROJECT"
 
       # A new pages.dev site is public until Cloudflare Access is turned on, so nothing
       # is uploaded until the CLOUDFLARE_ACCESS_ENABLED repository variable says so.

@@ -44,8 +44,11 @@ Both run lint, typecheck and build first.
 
 ### Private preview on Cloudflare: one-time setup
 
-1. **Create an API token.** In the Cloudflare dashboard, go to **Account API tokens → Create Token → Custom token**, and give it the permission **Account · Cloudflare Pages · Edit**. Note your **Account ID** as well (shown on the account overview page).
-2. **Add GitHub secrets.** In this repository, open **Settings → Secrets and variables → Actions** and add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+1. **Create an API token.** In the Cloudflare dashboard, go to **My Profile → API Tokens → Create Token → Create Custom Token** (not an Account API key). Set:
+   - Permissions: **Account · Cloudflare Pages · Edit**
+   - Account Resources: **Include →** the account that owns the Pages project (do not leave it as “All accounts” if that account isn’t selected)
+   - Then copy the token once, and copy the **Account ID** from that account’s overview page (right sidebar).
+2. **Add GitHub secrets.** In this repository, open **Settings → Secrets and variables → Actions** and add the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. If a run fails with Cloudflare auth error `10000`, the secrets exist but the token’s permission or Account ID is wrong — recreate the token and update both secrets.
 3. **Run the Cloudflare workflow once** (push to `main`, or **Actions → Deploy private preview to Cloudflare Pages → Run workflow**). It builds the site and creates the empty `hweetan-portfolio` Pages project, but it does **not** upload anything yet.
 4. **Turn on Cloudflare Access for the whole project.** In Cloudflare, open **Workers & Pages → hweetan-portfolio → Settings**, select **Enable access policy**, then follow Cloudflare's [steps for protecting the `*.pages.dev` domain](https://developers.cloudflare.com/pages/platform/known-issues/#enable-access-on-your-pagesdev-domain) so both the main address and preview links are covered. In the Access policy, allow only your email address. The default login method sends a one-time code to that address.
 5. **Unlock deploys.** Under **Settings → Secrets and variables → Actions → Variables**, add the repository variable `CLOUDFLARE_ACCESS_ENABLED` with the value `true`, then re-run the workflow. From then on, every push to `main` updates the private preview.
