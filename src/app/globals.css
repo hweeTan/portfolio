@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader);
+  --font-heading: var(--font-newsreader);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-blueprint: var(--blueprint);
+  --color-stage-sketch: var(--stage-sketch);
+  --color-stage-prototype: var(--stage-prototype);
+  --color-stage-shipped: var(--stage-shipped);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(0.982 0.006 85);
+  --foreground: oklch(0.22 0.012 260);
+  --card: oklch(0.995 0.003 85);
+  --card-foreground: oklch(0.22 0.012 260);
+  --popover: oklch(0.995 0.003 85);
+  --popover-foreground: oklch(0.22 0.012 260);
+  --primary: oklch(0.48 0.16 258);
+  --primary-foreground: oklch(0.98 0.005 85);
+  --secondary: oklch(0.95 0.008 85);
+  --secondary-foreground: oklch(0.25 0.012 260);
+  --muted: oklch(0.95 0.008 85);
+  --muted-foreground: oklch(0.5 0.012 260);
+  --accent: oklch(0.94 0.02 258);
+  --accent-foreground: oklch(0.3 0.1 258);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.89 0.01 85);
+  --input: oklch(0.87 0.01 85);
+  --ring: oklch(0.48 0.16 258);
+  --radius: 0.5rem;
+  --blueprint: oklch(0.55 0.17 250);
+  --stage-sketch: oklch(0.68 0.13 70);
+  --stage-prototype: oklch(0.55 0.15 258);
+  --stage-shipped: oklch(0.55 0.12 155);
+}
+
+.dark {
+  --background: oklch(0.17 0.008 260);
+  --foreground: oklch(0.93 0.008 85);
+  --card: oklch(0.2 0.009 260);
+  --card-foreground: oklch(0.93 0.008 85);
+  --popover: oklch(0.21 0.009 260);
+  --popover-foreground: oklch(0.93 0.008 85);
+  --primary: oklch(0.74 0.12 252);
+  --primary-foreground: oklch(0.18 0.02 260);
+  --secondary: oklch(0.24 0.01 260);
+  --secondary-foreground: oklch(0.93 0.008 85);
+  --muted: oklch(0.24 0.01 260);
+  --muted-foreground: oklch(0.68 0.01 260);
+  --accent: oklch(0.27 0.04 258);
+  --accent-foreground: oklch(0.88 0.06 252);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.74 0.12 252);
+  --blueprint: oklch(0.75 0.13 235);
+  --stage-sketch: oklch(0.8 0.12 75);
+  --stage-prototype: oklch(0.74 0.12 252);
+  --stage-shipped: oklch(0.76 0.12 155);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 5rem;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/* Faint drafting grid that sits behind every page; blueprint mode turns it up. */
+.bench-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 520px);
+}
+
+html[data-blueprint] {
+  --bp-line: color-mix(in oklch, var(--blueprint) 22%, transparent);
+  --bp-line-strong: color-mix(in oklch, var(--blueprint) 40%, transparent);
+}
+
+html[data-blueprint] .bench-grid {
+  mask-image: none;
+  background-image:
+    linear-gradient(to right, var(--bp-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-line-strong) 1px, transparent 1px),
+    linear-gradient(to right, var(--bp-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
+}
+
+html[data-blueprint] body {
+  background-color: color-mix(in oklch, var(--blueprint) 6%, var(--background));
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 10pt;
+  }
+  [data-print-hide],
+  .bench-grid {
+    display: none !important;
+  }
+  [data-print-only] {
+    display: block !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+  .print-tight {
+    break-inside: avoid;
+  }
+}
