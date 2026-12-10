@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 import matter from "gray-matter";
 
 export const stages = {
@@ -34,7 +35,7 @@ function toDateString(value: unknown) {
   return String(value ?? "");
 }
 
-async function readAll() {
+const readAll = cache(async () => {
   const files = (await fs.readdir(NOTES_DIR)).filter((f) => f.endsWith(".md"));
   return Promise.all(
     files.map(async (file) => {
@@ -52,16 +53,14 @@ async function readAll() {
       return { meta, content };
     }),
   );
-}
+});
 
 export async function getNotes(): Promise<NoteMeta[]> {
-  "use cache";
   const all = await readAll();
   return all.map((n) => n.meta).sort((a, b) => b.tended.localeCompare(a.tended));
 }
 
 export async function getNote(slug: string): Promise<Note | undefined> {
-  "use cache";
   const all = await readAll();
   const entry = all.find((n) => n.meta.slug === slug);
   if (!entry) return undefined;

@@ -22,7 +22,28 @@ pnpm install
 pnpm dev         # http://127.0.0.1:4317
 ```
 
-Other scripts: `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
+Other scripts: `pnpm lint`, `pnpm typecheck`, `pnpm format`.
+
+## Build and deploy
+
+The site is a fully static export:
+
+```bash
+pnpm build       # writes plain HTML, CSS and JS to out/
+pnpm start       # serves out/ at http://127.0.0.1:4317
+```
+
+Every push to `main` deploys to GitHub Pages via `.github/workflows/deploy-pages.yml` (lint, typecheck, build, publish). One-time setup: in the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. The workflow asks GitHub for the site's base path, so the same build works at `https://hweetan.github.io/portfolio/` or on a custom domain at `/`.
+
+To preview the GitHub Pages build locally:
+
+```bash
+PAGES_BASE_PATH=/portfolio pnpm build
+mkdir -p /tmp/site && rm -rf /tmp/site/portfolio && cp -r out /tmp/site/portfolio
+python3 -m http.server 8000 --directory /tmp/site   # open http://localhost:8000/portfolio/
+```
+
+Because the site is static, Next.js Cache Components, Partial Prefetching, server actions and route handlers are not available.
 
 ## Editing content
 
@@ -52,4 +73,4 @@ New notes automatically appear in the notebook, the explorer's map and the backl
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, shadcn/ui (Base UI), `react-markdown`, `next-themes`. Every page is statically generated.
+Next.js 16 (App Router, static export), TypeScript, Tailwind CSS 4, shadcn/ui (Base UI), `react-markdown`, `next-themes`, pnpm. Hosted on GitHub Pages.
