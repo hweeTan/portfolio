@@ -118,6 +118,7 @@
     linear-gradient(to right, color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
+  background-position: center 56px;
   mask-image: linear-gradient(to bottom, black, transparent 520px);
 }
 
