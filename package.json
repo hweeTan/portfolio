@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -H 127.0.0.1 -p 4317",
+    "dev": "next dev -H 127.0.0.1 -p 4000",
     "build": "next build",
-    "start": "serve out -l tcp://127.0.0.1:4317",
+    "start": "serve out -l tcp://127.0.0.1:4000",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write src content"

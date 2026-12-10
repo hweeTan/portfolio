@@ -19,7 +19,7 @@ This project uses [pnpm](https://pnpm.io). The version is pinned in `package.jso
 
 ```bash
 pnpm install
-pnpm dev         # http://127.0.0.1:4317
+pnpm dev         # http://127.0.0.1:4000
 ```
 
 Other scripts: `pnpm lint`, `pnpm typecheck`, `pnpm format`.
@@ -30,7 +30,7 @@ The site is a fully static export:
 
 ```bash
 pnpm build       # writes plain HTML, CSS and JS to out/
-pnpm start       # serves out/ at http://127.0.0.1:4317
+pnpm start       # serves out/ at http://127.0.0.1:4000
 ```
 
 There are two deploy targets:

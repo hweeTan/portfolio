@@ -135,6 +135,13 @@ html[data-blueprint] .bench-grid {
     linear-gradient(to right, var(--bp-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--bp-line) 1px, transparent 1px);
   background-size: 64px 64px, 64px 64px, 8px 8px, 8px 8px;
+  /* `center` pins each tile's midpoint to the element midpoint, so the 8px
+     tiles land 4px off the 64px lines. Shift them back onto the same columns. */
+  background-position:
+    center 56px,
+    center 56px,
+    calc(50% + 4px) 56px,
+    calc(50% + 4px) 56px;
 }
 
 html[data-blueprint] body {
