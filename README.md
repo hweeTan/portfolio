@@ -15,12 +15,14 @@ Personal site of Huy Tran, senior frontend engineer. It's organised as an engine
 
 ## Run it locally
 
+This project uses [pnpm](https://pnpm.io). The version is pinned in `package.json`, so with Corepack enabled (`corepack enable`) the right one is picked up automatically.
+
 ```bash
-npm install
-npm run dev      # http://127.0.0.1:4317
+pnpm install
+pnpm dev         # http://127.0.0.1:4317
 ```
 
-Other scripts: `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`, `npm run format`.
+Other scripts: `pnpm build`, `pnpm start`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
 
 ## Editing content
 
